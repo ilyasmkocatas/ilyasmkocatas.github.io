@@ -1027,7 +1027,6 @@ body[data-view="legal"] .asciibg{display:none}
         </div>
       </div>
       <a class="tbtnflat tbtn" href="#skills" data-en="Skills">Skills</a>
-      <a class="tbtnflat tbtn" href="#blog">Blog</a>
     </nav>
     <div class="tbtools">
       <button class="tbtool" id="langbtn" aria-label="Sprache wechseln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span id="langtxt">DE</span></button>
@@ -1050,7 +1049,6 @@ body[data-view="legal"] .asciibg{display:none}
     <a class="moblink" href="#ausbildung" data-mclose data-en="Education">Ausbildung</a>
     <a class="moblink" href="#engagement" data-mclose data-en="Commitment">Engagement</a>
     <a class="moblink" href="#skills" data-mclose>Skills</a>
-    <a class="moblink" href="#blog" data-mclose>Blog</a>
     <a class="moblink" href="#kontakt" data-mclose data-en="Contact">Kontakt</a>
   </div>
   <div class="mobfoot"><div class="soc" id="socMob"></div></div>
@@ -1458,25 +1456,7 @@ body[data-view="legal"] .asciibg{display:none}
   </section>
 
   <!-- ===== BLOG ===== -->
-  <section class="sec" id="blog" data-ascii="stack|mountain">
-    <div class="wrap">
-      <div class="head" data-r>
-        <span class="lbl acc">Blog</span>
-        <h2 data-en="Thoughts and <span class='k'>insights</span>">Gedanken &amp; <span class="k">Einblicke</span></h2>
-        <p data-en="On entrepreneurship, technology and society. The first texts are in preparation.">Zu Unternehmertum, Technologie und Gesellschaft. Die ersten Texte sind in Vorbereitung.</p>
-      </div>
-      <div class="shelfwrap" data-r>
-        <div class="shelfhint" data-en="DRAG OR SCROLL">ZIEHEN ODER SCROLLEN</div>
-        <div class="shelf" id="shelf">
-          <div class="books" id="books"></div>
-          <div class="floor"></div>
-        </div>
-        <button class="sarrow l" id="sPrev" aria-label="zurück">‹</button>
-        <button class="sarrow r" id="sNext" aria-label="weiter">›</button>
-        <div class="shelfbar"><span class="cnt"><span id="sIdx">1</span> / <span id="sAll">0</span></span><div class="sprog"><i id="sProg"></i></div></div>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- ===== FAQ ===== -->
   
@@ -1870,41 +1850,6 @@ const Rain=(function(){
  paint();
 })();
 
-
-/* ==================== BÜCHERREGAL ==================== */
-(function(){
- const POSTS={de:['Warum ich LockIt gebaut habe','NFC im Alltag: was Flutter kann','Vom Schülersprecher zum Gründer','Was STEM Racing mich gelehrt hat','Drei Wochen USA: Eindrücke','Voice-to-Content: ein Experiment','Abitur und Unternehmertum'],
-  en:['Why I built LockIt','NFC in everyday life: what Flutter can do','From student rep to founder','What STEM Racing taught me','Three weeks in the USA: impressions','Voice to content: an experiment','Abitur and entrepreneurship']};
- const SK=[['#0C0C0D','#F3F1EA'],['#F3F1EA','#0C0C0D'],['#FF4B25','#FFFFFF'],['#1E1E22','#E9E7E0'],['#E2E0D8','#17171A'],['#2C2C31','#F3F1EA'],['#FF7A2E','#1A0D07']];
- const GL=['≡','⌁','◇','⋯','▤','✳','◈'];
- const bk=$('books'),sh=$('shelf');if(!bk||!sh)return;
- function render(){
-  const list=POSTS[LANG]||POSTS.de;
-  bk.innerHTML=list.map((t,i)=>{const s=SK[i%SK.length];
-   const h=300+((t.length*7+i*23)%110),w=46+((t.length*3+i*11)%28),ry=-16+((i*7)%13);
-   const short=t.length>44?t.slice(0,42)+'…':t;
-   return '<div class="bk" style="--h:'+h+'px;--w:'+w+'px;--c:'+s[0]+';--tc:'+s[1]+';--ry:'+ry+'deg" title="'+t.replace(/"/g,'')+'">'+
-    '<span class="pages"></span><span class="face"><span class="band t"></span><span class="band b"></span>'+
-    '<span class="rule"></span><span class="ttl">'+short+'</span><span class="gl">'+GL[i%GL.length]+'</span></span></div>'}).join('');
-  $('sAll').textContent=list.length;reset()}
- let sX=0,sMax=0,sStep=90,sDrag=false,sStart=0,sBase=0;
- function apply(){bk.style.transform='translateX('+(-sX)+'px)';
-  const n=bk.children.length;const idx=sMax>0?Math.round(sX/sMax*(n-1))+1:1;
-  $('sIdx').textContent=Math.min(Math.max(idx,1),n||1);$('sProg').style.width=(sMax>0?sX/sMax*100:0)+'%'}
- function reset(){requestAnimationFrame(()=>{sMax=Math.max(0,bk.scrollWidth-sh.clientWidth);
-  sStep=bk.children.length?bk.scrollWidth/bk.children.length:90;sX=0;apply()})}
- const move=d=>{sX=Math.min(sMax,Math.max(0,sX+d));apply()};
- sh.addEventListener('pointerdown',e=>{sDrag=true;sStart=e.clientX;sBase=sX;sh.classList.add('grabbing');sh.setPointerCapture(e.pointerId)});
- sh.addEventListener('pointermove',e=>{if(!sDrag)return;sX=Math.min(sMax,Math.max(0,sBase-(e.clientX-sStart)));apply()});
- const end=()=>{sDrag=false;sh.classList.remove('grabbing')};
- sh.addEventListener('pointerup',end);sh.addEventListener('pointercancel',end);
- sh.addEventListener('wheel',e=>{const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
-  if(sMax<=0||(sX<=0&&d<0)||(sX>=sMax&&d>0)||Math.abs(e.deltaX)<Math.abs(e.deltaY)&&!e.shiftKey)return;e.preventDefault();move(d)},{passive:false});
- $('sPrev').onclick=()=>move(-sStep*2);$('sNext').onclick=()=>move(sStep*2);
- addEventListener('resize',reset);
- render();
- document.getElementById('langbtn').addEventListener('click',render);
-})();
 
 /* ==================== FAQ ==================== */
 document.addEventListener('click',e=>{const q=e.target.closest('.q button');if(!q)return;
