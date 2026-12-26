@@ -136,6 +136,8 @@ dl.facts dt{color:var(--mid)}dl.facts dd{font-weight:500;text-align:right}
 .ct a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:-.02em;transition:padding-left .4s var(--ease)}
 .ct a:hover{padding-left:12px}
 .ct a span{font-size:13px;color:var(--mid);font-weight:400;letter-spacing:0}
+.dlh{margin-top:64px;font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.03em}
+.dl{margin-top:20px}
 /* Fuß */
 footer{background:var(--ink);color:#f1f0ec;padding:80px 0 36px}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
@@ -144,6 +146,7 @@ footer{background:var(--ink);color:#f1f0ec;padding:80px 0 36px}
 .fg p{color:#b3b2ac;font-size:15px}.fg .nm{font-size:clamp(28px,3vw,40px);font-weight:500;letter-spacing:-.04em;color:#fff;margin-bottom:10px}
 .fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid var(--dline);font-size:13px;color:#8a8984}
 .fb a{margin-left:20px;color:#b3b2ac}
+.bigname{margin-top:56px;font-size:clamp(30px,12.8vw,164px);font-weight:500;letter-spacing:-.055em;line-height:.9;white-space:nowrap;color:#f1f0ec;overflow:hidden;padding-bottom:.08em}
 /* Rechtliches */
 .legal{display:none;padding-top:150px;min-height:100svh}
 body[data-v=legal] main>section,body[data-v=legal] .net{display:none}
@@ -403,6 +406,14 @@ body[data-v=legal] .known{display:none}
       <a href="mailto:ilyasmkocatas@gmail.com">ilyasmkocatas@gmail.com<span>E-Mail</span></a>
       <a href="https://linkedin.com/in/ilyasmkocatas" target="_blank" rel="noopener">Ilyas M. Kocatas<span>LinkedIn</span></a>
       <a href="https://github.com/ilyasmkocatas" target="_blank" rel="noopener">ilyasmkocatas<span>GitHub</span></a>
+      <a href="https://instagram.com/ilyasmkocatas" target="_blank" rel="noopener">@ilyasmkocatas<span>Instagram</span></a>
+      <a href="https://youtube.com/@ilyasmkocatas" target="_blank" rel="noopener">@ilyasmkocatas<span>YouTube</span></a>
+      <a href="https://tiktok.com/@ilyasmkocatas" target="_blank" rel="noopener">@ilyasmkocatas<span>TikTok</span></a>
+      <a href="https://x.com/ilyasmkocatas" target="_blank" rel="noopener">@ilyasmkocatas<span>X</span></a>
+    </div>
+    <h3 class="dlh" id="downloads">Downloads</h3>
+    <div class="ct dl">
+      <a href="Lebenslauf-Ilyas-M-Kocatas.pdf" download>Lebenslauf<span>PDF, 2 Seiten</span></a>
     </div>
     <form id="cform">
       <div><label for="cn">Name</label><input id="cn" name="n" required autocomplete="name" placeholder="Dein Name"></div>
@@ -441,9 +452,10 @@ body[data-v=legal] .known{display:none}
       <div><div class="nm">Ilyas M. Kocatas</div><p>Schüler, Entwickler und Gründer<br>Graf-Zeppelin-Gymnasium, Abitur 2027<br>Friedrichshafen am Bodensee</p></div>
       <div><h5>Seiten</h5><a href="#ueber">Über mich</a><a href="#weg">Werdegang</a><a href="#engagement">Engagement</a><a href="#skills">Skills</a></div>
       <div><h5>Projekte</h5><a href="#projekte">LockIt</a><a href="#projekte">PostIt</a><a href="#projekte">StampIt</a><a href="#projekte">Infinity Racing</a><a href="#projekte">Smart Shoes</a></div>
-      <div><h5>Online</h5><a href="https://linkedin.com/in/ilyasmkocatas" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ilyasmkocatas" target="_blank" rel="noopener">GitHub</a><a href="https://kocatassoftware.com" target="_blank" rel="noopener">Kocatas Software</a><a href="mailto:ilyasmkocatas@gmail.com">E-Mail</a></div>
+      <div><h5>Online</h5><a href="https://linkedin.com/in/ilyasmkocatas" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ilyasmkocatas" target="_blank" rel="noopener">GitHub</a><a href="https://instagram.com/ilyasmkocatas" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@ilyasmkocatas" target="_blank" rel="noopener">YouTube</a><a href="https://tiktok.com/@ilyasmkocatas" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/ilyasmkocatas" target="_blank" rel="noopener">X</a><a href="https://kocatassoftware.com" target="_blank" rel="noopener">Kocatas Software</a><a href="mailto:ilyasmkocatas@gmail.com">E-Mail</a></div>
     </div>
     <div class="fb"><span>© 2026 Ilyas M. Kocatas · Friedrichshafen</span><span><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a></span></div>
+    <div class="bigname" data-r aria-hidden="true">Ilyas M. Kocatas</div>
   </div>
 </footer>
 
@@ -471,7 +483,7 @@ body[data-v=legal] .known{display:none}
  var tabs=$$('#yrs a'),yo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){tabs.forEach(function(t){t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});
  $$('.yr').forEach(function(y){yo.observe(y)});
 
- var link={mail:['Schreib Ilyas direkt','mailto:ilyasmkocatas@gmail.com'],talk:['Vortrag anfragen','#kontakt','Vortragsanfrage'],cv:['Lebenslauf anfragen','mailto:ilyasmkocatas@gmail.com?subject=Lebenslauf']};
+ var link={mail:['Schreib Ilyas direkt','mailto:ilyasmkocatas@gmail.com'],talk:['Vortrag anfragen','#kontakt','Vortragsanfrage'],cv:['Lebenslauf herunterladen','Lebenslauf-Ilyas-M-Kocatas.pdf']};
  var KB=[
  [['wer ist','wer bist','ueber ilyas','ueber dich','vorstell'],'Ilyas M. Kocatas ist Schüler am Graf-Zeppelin-Gymnasium in Friedrichshafen, Abitur 2027. Er baut Apps und Tools, hat ein Rennteam mitgegründet und engagiert sich in Schule, Politik und Gründerszene.'],
  [['projekt','gebaut','entwickl','baut er'],'Fünf Projekte: LockIt, PostIt und StampIt unter Kocatas Software, Infinity Racing und Smart Shoes unter Kocatas Institute. Frag gern nach einem davon.'],
@@ -490,8 +502,8 @@ body[data-v=legal] .known{display:none}
  [['skill','technolog','stack','programmier','flutter','react','kann er'],'Frontend: JavaScript, TypeScript, React, Next.js. Mobile: Flutter, Dart, Kotlin, Swift. Backend: Supabase, Firebase, PostgreSQL. Dazu KI-Tools wie die Claude API und Cursor.'],
  [['usa','google','waymo','silicon','boston'],'Im Sommer 2025 war Ilyas in den USA: ZF Michigan, Google HQ und Waymo im Silicon Valley und das MIT in Boston.'],
  [['vortrag','speaker','redner','keynote','workshop','panel','auftritt','buchen'],'Ilyas hat den Young Speaker Contest 2025 und 2026 gewonnen und spricht gern über das, was er selbst baut. Für Vorträge, Workshops oder Panels nutze das Kontaktformular.','talk'],
- [['kontakt','mail','erreich','schreib','linkedin','github','nachricht'],'Am besten per E-Mail an ilyasmkocatas@gmail.com oder über das Kontaktformular unten. LinkedIn und GitHub findest du im Kontaktbereich.','mail'],
- [['lebenslauf','cv','bewerb'],'Den Lebenslauf schickt Ilyas auf Anfrage.','cv'],
+ [['kontakt','mail','erreich','schreib','linkedin','github','nachricht','instagram','youtube','tiktok','social'],'Am besten per E-Mail an ilyasmkocatas@gmail.com oder über das Kontaktformular unten. LinkedIn, GitHub, Instagram, YouTube, TikTok und X findest du im Kontaktbereich.','mail'],
+ [['lebenslauf','cv','bewerb'],'Den Lebenslauf gibt es als PDF zum Download.','cv'],
  [['wohn','friedrichshafen','bodensee','stadt'],'Ilyas wohnt in Friedrichshafen am Bodensee.'],
  [['suchst','sucht','verfuegbar','offen'],'Er ist offen für Praktika, Projekte und gute Gespräche. Weil das Abitur 2027 ansteht, plant er rund um die Schulferien.','mail']
  ];
